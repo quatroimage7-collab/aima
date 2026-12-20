@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-+rQqZW/oHxd13VTIa0jZWLUeZp5yNehCmNq2ekGSka+JALb+IVpTc47q7WR9BAES'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-PC0aEEZPift7kkvp1hO900iGG4+09DcD6klTcxJjNixkSVoOZJkUPgkqDR2P+kTl'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffffff">
   <title>Aima（アイマ）｜会える時間を、なぞるだけ。</title>
@@ -14,8 +14,8 @@
   <meta property="og:title" content="Aima（アイマ）｜会える時間を、なぞるだけ。">
   <meta property="og:description" content="日付を選び、候補の時間をなぞって、参加用URLを共有。参加者はニックネームですぐに回答できます。">
   <meta property="og:url" content="https://quatroimage7-collab.github.io/aima/">
-  <link rel="stylesheet" href="./style.css" integrity="sha384-8Qa/l9FQWj1Y97AWTBsAO6mKP819aB396OJXf9usYCPNa1UYjfk/eJD1ShJypIRB">
-  <script defer src="./demo.js" integrity="sha384-+rQqZW/oHxd13VTIa0jZWLUeZp5yNehCmNq2ekGSka+JALb+IVpTc47q7WR9BAES"></script>
+  <link rel="stylesheet" href="./style.css" integrity="sha384-QvLWUmq9YS+eSrmwqU4dRAxsiSMwLiumtSnaazDAI6BYohEbqMB9jOYiVEtkG6Vl">
+  <script defer src="./demo.js" integrity="sha384-PC0aEEZPift7kkvp1hO900iGG4+09DcD6klTcxJjNixkSVoOZJkUPgkqDR2P+kTl"></script>
 </head>
 <body>
   <header>
@@ -41,32 +41,32 @@
           <span class="tag">操作デモ</span>
           <button type="button" id="demo-reset">例に戻す</button>
         </div>
-        <p id="hint">空白からなぞって追加、青い枠からなぞって解除。</p>
+        <p id="hint">日付の行を横になぞって選択。青い枠からなぞると解除できます。</p>
         <div class="sheet">
-          <div class="week" aria-hidden="true"><span>30分枠</span><span>月</span><span>火</span><span>水</span><span>木</span></div>
+          <div class="times" aria-hidden="true"><span>30分枠</span><span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span><span>12:00</span></div>
           <div class="body">
-            <div class="scale" aria-hidden="true"><span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span><span>12:00</span></div>
-            <div id="demo-grid" role="group" aria-label="曜日と時間をなぞる操作デモ" aria-describedby="hint">
-              <button type="button" class="slot joined-end" aria-pressed="true" aria-label="月曜日 10:00〜10:30">10:00–11:00</button>
-<button type="button" class="slot" aria-pressed="false" aria-label="火曜日 10:00〜10:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 10:00〜10:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 10:00〜10:30"></button>
-<button type="button" class="slot joined-start" aria-pressed="true" aria-label="月曜日 10:30〜11:00"></button>
-<button type="button" class="slot joined-end" aria-pressed="true" aria-label="火曜日 10:30〜11:00">10:30–12:00</button>
-<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 10:30〜11:00"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 10:30〜11:00"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 11:00〜11:30"></button>
-<button type="button" class="slot joined-start joined-end" aria-pressed="true" aria-label="火曜日 11:00〜11:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 11:00〜11:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 11:00〜11:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 11:30〜12:00"></button>
-<button type="button" class="slot joined-start" aria-pressed="true" aria-label="火曜日 11:30〜12:00"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 11:30〜12:00"></button>
-<button type="button" class="slot joined-end" aria-pressed="true" aria-label="木曜日 11:30〜12:00">11:30–12:30</button>
-<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 12:00〜12:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="火曜日 12:00〜12:30"></button>
-<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 12:00〜12:30"></button>
-<button type="button" class="slot joined-start" aria-pressed="true" aria-label="木曜日 12:00〜12:30"></button>
+            <div class="dates" aria-hidden="true"><span>12/22<small>（火）</small></span><span>12/23<small>（水）</small></span><span>12/24<small>（木）</small></span><span>12/25<small>（金）</small></span></div>
+            <div id="demo-grid" role="group" aria-label="日付を縦、時間を横に並べた時間表" aria-describedby="hint">
+              <button type="button" class="slot joined-end" aria-pressed="true" data-span="2" aria-label="12/22（火） 10:00〜10:30"><span aria-hidden="true">10:00–11:00</span></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="12/22（火） 10:30〜11:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/22（火） 11:00〜11:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/22（火） 11:30〜12:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/22（火） 12:00〜12:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/23（水） 10:00〜10:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot joined-end" aria-pressed="true" data-span="3" aria-label="12/23（水） 10:30〜11:00"><span aria-hidden="true">10:30–12:00</span></button>
+<button type="button" class="slot joined-start joined-end" aria-pressed="true" aria-label="12/23（水） 11:00〜11:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="12/23（水） 11:30〜12:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/23（水） 12:00〜12:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/24（木） 10:00〜10:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/24（木） 10:30〜11:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/24（木） 11:00〜11:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/24（木） 11:30〜12:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/24（木） 12:00〜12:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/25（金） 10:00〜10:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/25（金） 10:30〜11:00"><span aria-hidden="true"></span></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="12/25（金） 11:00〜11:30"><span aria-hidden="true"></span></button>
+<button type="button" class="slot joined-end" aria-pressed="true" data-span="2" aria-label="12/25（金） 11:30〜12:00"><span aria-hidden="true">11:30–12:30</span></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="12/25（金） 12:00〜12:30"><span aria-hidden="true"></span></button>
             </div>
           </div>
         </div>
@@ -77,7 +77,7 @@
     <section class="wrap how" id="how" aria-labelledby="how-title">
       <h2 id="how-title">使い方</h2>
       <ol>
-        <li><h3>日付を選び、時間をなぞる</h3><p>カレンダーで日付を選ぶと、すぐ横の時間表にその日が加わります。スマホではカレンダーの下に表示されます。候補の時間をなぞってください。</p></li>
+        <li><h3>日付を選び、時間をなぞる</h3><p>カレンダーで日付を選ぶたびに、時間表にその日の行が加わります。候補にしたい時間を横になぞってください。</p></li>
         <li><h3>参加用URLを送る</h3><p>主催者は編集用パスワードを半角英数字8文字以上で設定し、イベントを作成します。招待する人には参加用URLだけを送ります。</p></li>
         <li><h3>ニックネームで回答する</h3><p>参加者はニックネームを入力し、○・△・×で回答します。主催者は集計を見て日時を決め、参加者に直接知らせます。</p></li>
       </ol>

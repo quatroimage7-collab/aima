@@ -4,12 +4,12 @@
   const status = document.getElementById('demo-status');
   const reset = document.getElementById('demo-reset');
   const slots = [...grid.querySelectorAll('button.slot')];
-  const cols = 4;
+  const cols = document.querySelectorAll('.times span').length - 1;
   const row = i => Math.floor(i / cols);
   const col = i => i % cols;
-  const time = r => (10 + Math.floor(r / 2)) + (r % 2 ? ':30' : ':00');
+  const time = c => (10 + Math.floor(c / 2)) + (c % 2 ? ':30' : ':00');
   const range = (first, last) => time(first) + '–' + time(last + 1);
-  const example = slots.map((_, i) => [0, 4, 5, 9, 13, 15, 19].includes(i));
+  const example = slots.map(slot => slot.getAttribute('aria-pressed') === 'true');
   let selected = example.slice();
   let drag = null;
 
@@ -18,22 +18,26 @@
     let count = 0;
     slots.forEach((slot, i) => {
       const on = selected[i];
-      const above = on && !!selected[i - cols];
-      const below = on && !!selected[i + cols];
+      const left = on && col(i) > 0 && selected[i - 1];
+      const right = on && col(i) < cols - 1 && selected[i + 1];
       slot.setAttribute('aria-pressed', String(on));
-      slot.classList.toggle('joined-start', above);
-      slot.classList.toggle('joined-end', below);
+      slot.classList.toggle('joined-start', left);
+      slot.classList.toggle('joined-end', right);
+      const caption = slot.firstElementChild;
       let label = '';
       if (on) {
-        days.add(col(i));
+        days.add(row(i));
         count++;
-        if (!above) {
-          let end = i;
-          while (selected[end + cols]) end += cols;
-          label = range(row(i), row(end));
-        }
       }
-      if (slot.textContent !== label) slot.textContent = label;
+      if (on && !left) {
+        let end = i;
+        while (col(end) < cols - 1 && selected[end + 1]) end++;
+        slot.dataset.span = String(end - i + 1);
+        label = range(col(i), col(end));
+      } else {
+        delete slot.dataset.span;
+      }
+      if (caption.textContent !== label) caption.textContent = label;
     });
     status.textContent = days.size + '日・' + count + '枠を選択中';
   }
