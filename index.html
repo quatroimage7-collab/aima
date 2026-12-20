@@ -7,12 +7,12 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffffff">
   <title>Aima（アイマ）｜会える時間を、なぞるだけ。</title>
-  <meta name="description" content="Aimaは、時間表をなぞって複数人の予定を合わせる日程調整アプリです。候補時間を選び、招待した相手の回答を見て、集まる日時を決められます。">
+  <meta name="description" content="Aimaは、主催者も参加者もログイン不要の日程調整アプリです。時間表をなぞって候補を選び、参加用URLを送ると、みんなが集まれる時間がわかります。">
   <link rel="canonical" href="https://quatroimage7-collab.github.io/aima/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="Aima（アイマ）｜会える時間を、なぞるだけ。">
-  <meta property="og:description" content="候補の時間をなぞって、招待する人にリンクを共有。みんなが集まれる時間を見つけましょう。">
+  <meta property="og:description" content="候補の時間をなぞって、参加用URLを共有。主催者も参加者も、アカウント登録やログインは不要です。">
   <meta property="og:url" content="https://quatroimage7-collab.github.io/aima/">
   <link rel="stylesheet" href="./style.css" integrity="sha384-8Qa/l9FQWj1Y97AWTBsAO6mKP819aB396OJXf9usYCPNa1UYjfk/eJD1ShJypIRB">
   <script defer src="./demo.js" integrity="sha384-+rQqZW/oHxd13VTIa0jZWLUeZp5yNehCmNq2ekGSka+JALb+IVpTc47q7WR9BAES"></script>
@@ -23,7 +23,7 @@
       <a class="brand" href="#top" aria-label="Aima ホーム">Aima</a>
       <a href="#how">使い方</a>
       <a href="#about">Aimaについて</a>
-      <a href="https://aima.quatro57.chatgpt.site/#new" class="nav-action" rel="noreferrer">アプリを開く</a>
+      <a href="https://aima-schedule.quatro57.chatgpt.site/" class="nav-action" rel="noreferrer">アプリを開く</a>
     </nav>
   </header>
   <main>
@@ -32,8 +32,8 @@
         <p class="eyebrow">日程調整アプリ　Aima<span>（アイマ）</span></p>
         <h1>会える時間を、<br><span>なぞるだけ。</span></h1>
         <p class="lead">候補を選んで、リンクを共有。<br>みんなが集まれる時間が、ひと目でわかります。</p>
-        <a class="primary" href="https://aima.quatro57.chatgpt.site/#new" rel="noreferrer">日程を作成する</a>
-        <p class="signin">予定の作成・回答にはChatGPTへのログインが必要です。</p>
+        <a class="primary" href="https://aima-schedule.quatro57.chatgpt.site/" rel="noreferrer">日程を作成する</a>
+        <p class="signin">主催者も参加者も、登録やログインは不要です。</p>
       </div>
       <section class="sample" aria-labelledby="sample-title">
         <div class="bar">
@@ -77,9 +77,9 @@
     <section class="wrap how" id="how" aria-labelledby="how-title">
       <h2 id="how-title">日程の決め方</h2>
       <ol>
-        <li><h3>候補をなぞる</h3><p>日付を選び、時間表をドラッグ。複数の日をまとめて選べます。回答の単位は15分・30分・60分から選べます。</p></li>
-        <li><h3>リンクで招待する</h3><p>参加用リンクを相手に送ります。初期設定は承認制です。確認番号を別の連絡手段で照合してから承認してください。</p></li>
-        <li><h3>集まる日時を決める</h3><p>参加者は○・△・×で回答します。主催者は集計を見て日時を確定し、参加者に知らせます。</p></li>
+        <li><h3>候補をなぞる</h3><p>日付を選び、時間表をドラッグ。複数の日をまとめて選べます。主催者は編集用パスワードを決めて、イベントを作成します。</p></li>
+        <li><h3>参加用URLを送る</h3><p>参加者に送るのは参加用URLだけです。初期設定は承認制です。別の連絡手段で確認番号を照合してから、参加を承認してください。</p></li>
+        <li><h3>集まる日時を決める</h3><p>参加者は○・△・×で回答します。主催者は管理用URLと編集用パスワードで管理画面を開き、集計を見て日時を確定します。</p></li>
       </ol>
     </section>
     <div class="info">
@@ -95,12 +95,13 @@
         <h2>ご利用にあたって</h2>
         <div>
           <p>Aimaは設計から実装、テストまで、ChatGPT Proを活用して制作しました。動作の正確性やデータの保存は保証していません。<strong>ご利用は自己責任でお願いします。</strong>大切な予定は参加者と直接確認し、確定した日時を別途保存してください。</p>
-          <p>このホームページでは、デモの選択内容を送信・保存しません。実際の予定と回答は、リンク先のアプリで扱います。氏名や連絡先、機密情報は入力せず、参加用リンクは招待する人だけに共有してください。</p>
+          <p><strong>主催者は管理用URLと編集用パスワードを安全に保管し、誰にも教えないでください。</strong>パスワードを忘れても再設定できません。参加者にパスワードは不要です。回答を変更するときは、最初に回答した端末の同じブラウザで参加用URLを開いてください。</p>
+          <p>このホームページでは、デモの選択内容を送信・保存しません。実際の予定と回答は、リンク先のアプリで扱います。氏名や連絡先、機密情報は入力せず、参加用URLは招待する人だけに共有してください。</p>
           <p>初期設定では、主催者が個別の回答を確認でき、参加者には自分の回答と全体の集計が表示されます。最終候補日の30日後まで閲覧できます。</p>
-          <a class="text-link" href="https://aima.quatro57.chatgpt.site/#privacy" rel="noreferrer">データの取扱いを確認する</a>
+          <a class="text-link" href="https://aima-schedule.quatro57.chatgpt.site/#privacy" rel="noreferrer">データの取扱いを確認する</a>
         </div>
       </section>
     </div>
   </main>
-  <footer><div class="wrap"><a href="#top" class="brand">Aima</a><a href="#usage">ご利用にあたって</a><a href="https://aima.quatro57.chatgpt.site/#new" rel="noreferrer">アプリを開く</a></div></footer>
+  <footer><div class="wrap"><a href="#top" class="brand">Aima</a><a href="#usage">ご利用にあたって</a><a href="https://aima-schedule.quatro57.chatgpt.site/" rel="noreferrer">アプリを開く</a></div></footer>
 </body></html>
