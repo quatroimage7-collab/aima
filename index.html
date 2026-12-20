@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-+rQqZW/oHxd13VTIa0jZWLUeZp5yNehCmNq2ekGSka+JALb+IVpTc47q7WR9BAES'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <title>Aima（アイマ）｜会える時間を、なぞるだけ。</title>
+  <meta name="description" content="Aimaは、時間表をなぞって複数人の予定を合わせる日程調整アプリです。候補時間を選び、招待した相手の回答を見て、集まる日時を決められます。">
+  <link rel="canonical" href="https://quatroimage7-collab.github.io/aima/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Aima（アイマ）｜会える時間を、なぞるだけ。">
+  <meta property="og:description" content="候補の時間をなぞって、招待する人にリンクを共有。みんなが集まれる時間を見つけましょう。">
+  <meta property="og:url" content="https://quatroimage7-collab.github.io/aima/">
+  <link rel="stylesheet" href="./style.css" integrity="sha384-8Qa/l9FQWj1Y97AWTBsAO6mKP819aB396OJXf9usYCPNa1UYjfk/eJD1ShJypIRB">
+  <script defer src="./demo.js" integrity="sha384-+rQqZW/oHxd13VTIa0jZWLUeZp5yNehCmNq2ekGSka+JALb+IVpTc47q7WR9BAES"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="メイン">
+      <a class="brand" href="#top" aria-label="Aima ホーム">Aima</a>
+      <a href="#how">使い方</a>
+      <a href="#about">Aimaについて</a>
+      <a href="https://aima.quatro57.chatgpt.site/#new" class="nav-action" rel="noreferrer">アプリを開く</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero"><div class="wrap split">
+      <div class="intro">
+        <p class="eyebrow">日程調整アプリ　Aima<span>（アイマ）</span></p>
+        <h1>会える時間を、<br><span>なぞるだけ。</span></h1>
+        <p class="lead">候補を選んで、リンクを共有。<br>みんなが集まれる時間が、ひと目でわかります。</p>
+        <a class="primary" href="https://aima.quatro57.chatgpt.site/#new" rel="noreferrer">日程を作成する</a>
+        <p class="signin">予定の作成・回答にはChatGPTへのログインが必要です。</p>
+      </div>
+      <section class="sample" aria-labelledby="sample-title">
+        <div class="bar">
+          <h2 id="sample-title">候補時間を選択</h2>
+          <span class="tag">操作デモ</span>
+          <button type="button" id="demo-reset">例に戻す</button>
+        </div>
+        <p id="hint">空白からなぞって追加、青い枠からなぞって解除。</p>
+        <div class="sheet">
+          <div class="week" aria-hidden="true"><span>30分枠</span><span>月</span><span>火</span><span>水</span><span>木</span></div>
+          <div class="body">
+            <div class="scale" aria-hidden="true"><span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span><span>12:00</span></div>
+            <div id="demo-grid" role="group" aria-label="曜日と時間をなぞる操作デモ" aria-describedby="hint">
+              <button type="button" class="slot joined-end" aria-pressed="true" aria-label="月曜日 10:00〜10:30">10:00–11:00</button>
+<button type="button" class="slot" aria-pressed="false" aria-label="火曜日 10:00〜10:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 10:00〜10:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 10:00〜10:30"></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="月曜日 10:30〜11:00"></button>
+<button type="button" class="slot joined-end" aria-pressed="true" aria-label="火曜日 10:30〜11:00">10:30–12:00</button>
+<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 10:30〜11:00"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 10:30〜11:00"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 11:00〜11:30"></button>
+<button type="button" class="slot joined-start joined-end" aria-pressed="true" aria-label="火曜日 11:00〜11:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 11:00〜11:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="木曜日 11:00〜11:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 11:30〜12:00"></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="火曜日 11:30〜12:00"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 11:30〜12:00"></button>
+<button type="button" class="slot joined-end" aria-pressed="true" aria-label="木曜日 11:30〜12:00">11:30–12:30</button>
+<button type="button" class="slot" aria-pressed="false" aria-label="月曜日 12:00〜12:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="火曜日 12:00〜12:30"></button>
+<button type="button" class="slot" aria-pressed="false" aria-label="水曜日 12:00〜12:30"></button>
+<button type="button" class="slot joined-start" aria-pressed="true" aria-label="木曜日 12:00〜12:30"></button>
+            </div>
+          </div>
+        </div>
+        <div class="tray"><output id="demo-status" aria-live="polite">3日・7枠を選択中</output><span>デモの選択は保存されません</span></div>
+        <noscript>操作を試すにはJavaScriptを有効にしてください。</noscript>
+      </section>
+    </div></div>
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">日程の決め方</h2>
+      <ol>
+        <li><h3>候補をなぞる</h3><p>日付を選び、時間表をドラッグ。複数の日をまとめて選べます。回答の単位は15分・30分・60分から選べます。</p></li>
+        <li><h3>リンクで招待する</h3><p>参加用リンクを相手に送ります。初期設定は承認制です。確認番号を別の連絡手段で照合してから承認してください。</p></li>
+        <li><h3>集まる日時を決める</h3><p>参加者は○・△・×で回答します。主催者は集計を見て日時を確定し、参加者に知らせます。</p></li>
+      </ol>
+    </section>
+    <div class="info">
+      <section class="wrap story" id="about">
+        <h2>「トントン」に<br>感謝を込めて。</h2>
+        <div>
+          <p>「この日なら、ここからここまで空いています」。時間表をなぞるだけでそれを伝えられたのが、スケジュール調整ツール「トントン」でした。</p>
+          <p>トントンのサービス終了を受け、Aimaでも、あの操作の手軽さを大切にしました。人と人が集まる機会を長年支えてくださった開発・運営の皆さまに、心から感謝と敬意を表します。</p>
+          <p class="secondary">Aimaは独立して開発したアプリです。トントンとの提携やデータの引き継ぎはありません。</p>
+        </div>
+      </section>
+      <section class="wrap story" id="usage">
+        <h2>ご利用にあたって</h2>
+        <div>
+          <p>Aimaは設計から実装、テストまで、ChatGPT Proを活用して制作しました。動作の正確性やデータの保存は保証していません。<strong>ご利用は自己責任でお願いします。</strong>大切な予定は参加者と直接確認し、確定した日時を別途保存してください。</p>
+          <p>このホームページでは、デモの選択内容を送信・保存しません。実際の予定と回答は、リンク先のアプリで扱います。氏名や連絡先、機密情報は入力せず、参加用リンクは招待する人だけに共有してください。</p>
+          <p>初期設定では、主催者が個別の回答を確認でき、参加者には自分の回答と全体の集計が表示されます。最終候補日の30日後まで閲覧できます。</p>
+          <a class="text-link" href="https://aima.quatro57.chatgpt.site/#privacy" rel="noreferrer">データの取扱いを確認する</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="#top" class="brand">Aima</a><a href="#usage">ご利用にあたって</a><a href="https://aima.quatro57.chatgpt.site/#new" rel="noreferrer">アプリを開く</a></div></footer>
+</body></html>
